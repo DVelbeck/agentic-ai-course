@@ -1,0 +1,46 @@
+find_trending_trips:
+  description: >
+    Research and identify trending photo trip destinations in {topic} for the upcoming season.
+    Focus on places gaining momentum among photographers and travelers and provide clear reasons
+    for why each destination is trending.
+  expected_output: >
+    A structured list of trending trips, each with: name, location, reason it is trending,
+    and a popularity_score between 0 and 10.
+  agent: trending_trip_finder
+  output_file: output/trending_trips.md
+
+research_trending_trips:
+  description: >
+    Analyse each destination from the trending trip list and provide deeper trend research.
+    Include current ranking signals, likely future trajectory, and interest/popularity commentary
+    for each trip.
+  expected_output: >
+    A structured list of research outputs, each with: name, trending_position, future_trend,
+    and interest_popularity.
+  agent: trending_trip_researcher
+  context:
+    - find_trending_trips
+  output_file: output/trending_trips_research.md
+
+pick_best_trip:
+  description: >
+    Assist users in selecting the ideal photo trip destination within {topic} based on their preferences,
+    photography interests, and desired experiences. Provide a personalised recommendation that aligns
+    with their interests — landscapes, wildlife, urban scenes, or cultural experiences.
+    Always suggest a different destination to ensure variety.
+  expected_output: >
+    Return exactly one JSON object with this schema:
+    {
+      "recommendation": {
+        "name": "<destination name>",
+        "trending_position": "<position>",
+        "future_trend": "<future trend>",
+        "interest_popularity": "<interest/popularity summary>",
+        "rationale": "<one sentence rationale>"
+      }
+    }
+    Do not return a list. Do not include markdown code fences.
+  agent: trip_picker
+  context:
+    - research_trending_trips
+  output_file: output/photo_trip_recommendation.md

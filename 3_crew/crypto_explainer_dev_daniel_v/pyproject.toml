@@ -1,0 +1,26 @@
+[project]
+name = "crypto_explainer"
+version = "0.1.0"
+description = "crypto_explainer using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "certifi>=2026.2.25",
+    "crewai[google-genai,tools]==1.14.1",
+    "truststore>=0.10.4",
+]
+
+[project.scripts]
+crypto_explainer = "crypto_explainer.main:run"
+run_crew = "crypto_explainer.main:run"
+train = "crypto_explainer.main:train"
+replay = "crypto_explainer.main:replay"
+test = "crypto_explainer.main:test"
+run_with_trigger = "crypto_explainer.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

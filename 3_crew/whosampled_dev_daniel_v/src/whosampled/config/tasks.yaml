@@ -1,0 +1,44 @@
+detect_original_source:
+  description: >
+    Research the song "{song_title}" and determine whether it is an original work, a sample of an existing track, or a cover of another song.
+    Coordinate with other researchers to gather comprehensive information about its origins.
+  expected_output: >
+    A preliminary assessment identifying whether "{song_title}" is original, sampled, or a cover, with references to be verified by specialist researchers.
+  agent: original_track_detector
+  output_file: output/assessment.md
+
+identify_samples:
+  description: >
+    Analyze "{song_title}" and identify all musical samples used within it. For each sample found, research and document:
+    - The original artist and track name
+    - Release year of the original
+    - The specific portion or loop that was sampled
+    - How it was integrated into "{song_title}"
+  expected_output: >
+    A comprehensive list of all samples in "{song_title}" with complete source information, timelines, and usage context.
+  agent: sample_origins_researcher
+  output_file: output/samples_identification.md  
+
+identify_covers:
+  description: >
+    Investigate whether "{song_title}" is a cover or reinterpretation of an original song. If it is, research and document:
+    - The original artist and original track name
+    - Original release date
+    - Key musical and lyrical differences between the original and "{song_title}"
+    - Any notable versions or reinterpretations
+  expected_output: >
+    If "{song_title}" is a cover, a detailed report of the original work with comparisons. If not, confirmation that it is an original work.
+  agent: cover_source_researcher
+  output_file: output/covers_identification.md
+
+compile_findings_report:
+  description: >
+    Consolidate all research findings from the samples and covers investigation of "{song_title}".
+    Create a final comprehensive report that clearly presents:
+    - Whether "{song_title}" samples or covers existing material
+    - Complete source documentation
+    - Timeline and context of all identified origins
+  expected_output: >
+    A final, structured report summarizing all findings about the origins and sources related to "{song_title}".
+  agent: findings_compiler
+  output_file: output/final_findings_report.md

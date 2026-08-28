@@ -1,0 +1,24 @@
+[project]
+name = "phototrip_planner"
+version = "0.1.0"
+description = "phototrip_planner using CrewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.130.0,<1.0.0",
+    "pip-system-certs>=5.3",
+]
+
+[project.scripts]
+phototrip_planner = "phototrip_planner.main:run"
+run_crew = "phototrip_planner.main:run"
+train = "phototrip_planner.main:train"
+replay = "phototrip_planner.main:replay"
+test = "phototrip_planner.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
