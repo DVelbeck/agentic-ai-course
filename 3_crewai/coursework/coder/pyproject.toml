@@ -5,8 +5,12 @@ description = "coder using crewAI"
 authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
+<<<<<<<< HEAD:3_crewai/coursework/coder/pyproject.toml
     "crewai[tools]>=0.130.0,<1.0.0",
     "truststore>=0.10.4"
+========
+    "crewai[tools]==1.9.3"
+>>>>>>>> 3ec407e96c3467344d043403fa15f949f9fadff0:3_crewai/community_contributions/gomezc08/coder/pyproject.toml
 ]
 
 [project.scripts]
@@ -15,6 +19,7 @@ run_crew = "coder.main:run"
 train = "coder.main:train"
 replay = "coder.main:replay"
 test = "coder.main:test"
+run_with_trigger = "coder.main:run_with_trigger"
 
 [build-system]
 requires = ["hatchling"]

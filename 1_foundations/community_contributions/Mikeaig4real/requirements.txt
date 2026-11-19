@@ -1,6 +1,6 @@
-requests
+pydantic
 python-dotenv
-gradio
-pypdf
 openai
 openai-agents
+gradio
+requests

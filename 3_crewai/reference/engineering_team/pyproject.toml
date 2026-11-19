@@ -5,8 +5,12 @@ description = "engineering_team using crewAI"
 authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
+<<<<<<<< HEAD:3_crewai/reference/engineering_team/pyproject.toml
     "crewai[tools]==1.14.4",
     "gradio>=6.14.0",
+========
+    "crewai[tools]==1.14.4"
+>>>>>>>> 3ec407e96c3467344d043403fa15f949f9fadff0:3_crewai/community_contributions/Andras_Nemes/challenges/01_hierarchical_engineering_team/pyproject.toml
 ]
 
 [project.scripts]
