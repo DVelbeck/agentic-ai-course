@@ -1,17 +1,17 @@
 #!/usr/bin/env python
 import os
 import sys
-from pathlib import Path
+# from pathlib import Path
 
-# Load environment variables from .env
-env_path = Path(__file__).parent.parent.parent / ".env"
-if env_path.exists():
-    with open(env_path) as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith('#') and '=' in line:
-                key, value = line.split('=', 1)
-                os.environ[key.strip()] = value.strip()
+# # Load environment variables from .env
+# env_path = Path(__file__).parent.parent.parent / ".env"
+# if env_path.exists():
+#     with open(env_path) as f:
+#         for line in f:
+#             line = line.strip()
+#             if line and not line.startswith('#') and '=' in line:
+#                 key, value = line.split('=', 1)
+#                 os.environ[key.strip()] = value.strip()
 
 import warnings
 from datetime import datetime
